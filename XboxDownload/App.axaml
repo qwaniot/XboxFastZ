@@ -59,6 +59,22 @@
                 </ControlTemplate>
             </Setter>
         </Style>
+
+        <!-- Destructive button style for potentially dangerous operations -->
+        <Style Selector="Button.destructive">
+            <Setter Property="Background" Value="{DynamicResource DestructiveButtonBackground}"/>
+            <Setter Property="Foreground" Value="{DynamicResource DestructiveButtonForeground}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource DestructiveButtonBackground}"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+        </Style>
+        <Style Selector="Button.destructive:pointerover">
+            <Setter Property="Background" Value="{DynamicResource DestructiveButtonBackgroundPointerOver}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource DestructiveButtonBackgroundPointerOver}"/>
+        </Style>
+        <Style Selector="Button.destructive:disabled">
+            <Setter Property="Background" Value="{DynamicResource DestructiveButtonBackgroundDisabled}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource DestructiveButtonBackgroundDisabled}"/>
+        </Style>
     </Application.Styles>
 
     <Application.Resources>

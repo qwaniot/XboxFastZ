@@ -1,4 +1,4 @@
-﻿<ResourceDictionary xmlns="https://github.com/avaloniaui"
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
     <x:String x:Key="App.Title">XboxFastz</x:String>
@@ -202,7 +202,7 @@
     <x:String x:Key="Service.LocalProxy.BuiltinValidationPolicy">Built-in validation policy</x:String>
     <x:String x:Key="Service.LocalProxy.CustomValidationPolicy">Custom validation policy</x:String>
     <x:String x:Key="Service.LocalProxy.CustomValidationPolicyWatermark"># Set a certificate validation policy for each domain&#x0a;# The value can be a list of expected domain names&#x0a;"example.com" = ["a.example.com", "b.example.com"]&#x0a;&#x0a;# An empty array means no validation will be performed for this domain&#x0a;"example.com" = []</x:String>
-    
+
     <x:String x:Key="Service.SecureDns.Delete">Delete</x:String>
     <x:String x:Key="Service.SecureDns.Enable">Enable</x:String>
     <x:String x:Key="Service.SecureDns.Domain">Domain (Right-click to delete)</x:String>
@@ -441,7 +441,7 @@
     <x:String x:Key="Storage.FormatHardDrive.DriveOperationError">Drive operation error:&#x0a;{0}</x:String>
     <x:String x:Key="Storage.FormatHardDrive.FormatFailedMessage">Drive format failed, error message:&#x0a;{0}</x:String>
     <x:String x:Key="Storage.FormatHardDrive.FormatSuccessMessage">Drive formatting completed successfully.</x:String>
-    
+
     <x:String x:Key="Store.MicrosoftStore">Microsoft Store</x:String>
     <x:String x:Key="Store.UrlProductId">URL/ProductID</x:String>
     <x:String x:Key="Store.Submit">Submit</x:String>
@@ -599,4 +599,114 @@
     <x:String x:Key="Tools.Install.InstallationFailedMessage1">Gaming Services not detected. Please start Gaming Services before performing this action.</x:String>
     <x:String x:Key="Tools.Install.InstallationFailedMessage2">Installation failed, error message:&#x0a;{0}</x:String>
     <x:String x:Key="Tools.Install.InstallationComplete">The deployment script has finished running. After the game starts normally, you can manually delete the installation package; if there’s nothing else you need, you can simply close this window.</x:String>
+
+    <!-- Usability pass: visible action labels -->
+    <x:String x:Key="Service.Actions.StartListening">Start Listening</x:String>
+    <x:String x:Key="Service.Actions.StopListening">Stop Listening</x:String>
+    <x:String x:Key="Service.Actions.FindFastestEndpoint">Find Fastest Endpoint</x:String>
+    <x:String x:Key="Service.Actions.RepairLocalDns">Repair Local DNS</x:String>
+    <x:String x:Key="Service.Actions.SelectListeningIp">Listening IP</x:String>
+    <x:String x:Key="Service.Actions.SelectAdapter">Network Adapter</x:String>
+    <x:String x:Key="Service.Actions.SelectUploadDir">Select Upload Directory</x:String>
+    <x:String x:Key="Service.Actions.StatusListening">Listening</x:String>
+    <x:String x:Key="Service.Actions.StatusStopped">Stopped</x:String>
+
+    <x:String x:Key="SpeedTest.Actions.DiscoverCandidates">Discover / Refresh Candidates</x:String>
+    <x:String x:Key="SpeedTest.Actions.SelectAll">Select All</x:String>
+    <x:String x:Key="SpeedTest.Actions.SelectNone">Select None</x:String>
+    <x:String x:Key="SpeedTest.Actions.ClearFilters">Clear Filters</x:String>
+    <x:String x:Key="SpeedTest.Actions.TestCategory">Test Category</x:String>
+    <x:String x:Key="SpeedTest.Actions.TestFile">Test File</x:String>
+    <x:String x:Key="SpeedTest.Actions.Timeout">Timeout</x:String>
+    <x:String x:Key="SpeedTest.Actions.CustomTargetUrl">Custom Target URL</x:String>
+    <x:String x:Key="SpeedTest.Actions.Actions">Actions</x:String>
+    <x:String x:Key="SpeedTest.Actions.ApplyIp">Apply IP</x:String>
+    <x:String x:Key="SpeedTest.Actions.CopyIp">Copy IP</x:String>
+    <x:String x:Key="SpeedTest.Actions.ApplyXboxGlobal">Apply as Xbox Global IP</x:String>
+    <x:String x:Key="SpeedTest.Actions.ApplyXboxCn1">Apply as Xbox CN1 IP</x:String>
+    <x:String x:Key="SpeedTest.Actions.ApplyXboxCn2">Apply as Xbox CN2 IP</x:String>
+    <x:String x:Key="SpeedTest.Actions.ApplyXboxApp">Apply as Xbox App IP</x:String>
+    <x:String x:Key="SpeedTest.Actions.ApplyPlayStation">Apply as PlayStation IP</x:String>
+    <x:String x:Key="SpeedTest.Actions.ApplyNintendo">Apply as Nintendo IP</x:String>
+    <x:String x:Key="SpeedTest.Actions.ApplyEA">Apply as EA IP</x:String>
+    <x:String x:Key="SpeedTest.Actions.ApplyBattle">Apply as Battle.net IP</x:String>
+    <x:String x:Key="SpeedTest.Actions.ApplyAkamaiCdn">Apply as Akamai CDN IP</x:String>
+    <x:String x:Key="SpeedTest.Actions.WriteHosts">Write Hosts</x:String>
+    <x:String x:Key="SpeedTest.Actions.ClearGeneratedHosts">Clear Generated Hosts</x:String>
+    <x:String x:Key="SpeedTest.Actions.ExportHosts">Export Hosts</x:String>
+    <x:String x:Key="SpeedTest.Actions.ExportDnsmasq">Export dnsmasq</x:String>
+    <x:String x:Key="SpeedTest.Actions.UploadPreferredAkamai">Upload Preferred Akamai IPs</x:String>
+    <x:String x:Key="SpeedTest.Actions.SelectedIp">Selected IP</x:String>
+    <x:String x:Key="SpeedTest.Actions.NoSelection">No IP selected</x:String>
+    <x:String x:Key="SpeedTest.Actions.AdvancedActions">Advanced Actions</x:String>
+    <x:String x:Key="SpeedTest.Actions.ApplyIpTip">Select an IP in the table first, then choose an action.</x:String>
+
+    <x:String x:Key="SpeedTest.Diagnostics.Endpoint">Endpoint</x:String>
+    <x:String x:Key="SpeedTest.Diagnostics.Host">Host</x:String>
+    <x:String x:Key="SpeedTest.Diagnostics.DnsStatus">DNS Status</x:String>
+    <x:String x:Key="SpeedTest.Diagnostics.SelectedIp">Selected IP</x:String>
+    <x:String x:Key="SpeedTest.Diagnostics.Attempts">Attempts</x:String>
+    <x:String x:Key="SpeedTest.Diagnostics.SuccessfulAttempts">Successful Attempts</x:String>
+    <x:String x:Key="SpeedTest.Diagnostics.PacketLoss">Packet Loss</x:String>
+    <x:String x:Key="SpeedTest.Diagnostics.AverageLatency">Average Latency</x:String>
+    <x:String x:Key="SpeedTest.Diagnostics.Duration">Duration</x:String>
+    <x:String x:Key="SpeedTest.Diagnostics.FailureReason">Failure Reason</x:String>
+    <x:String x:Key="SpeedTest.Diagnostics.CurrentEndpoint">Current Endpoint / IP</x:String>
+
+    <x:String x:Key="Host.Actions.LoadHosts">Load Hosts</x:String>
+    <x:String x:Key="Host.Actions.AddHost">Add Host</x:String>
+    <x:String x:Key="Host.Actions.EditHost">Edit Host</x:String>
+    <x:String x:Key="Host.Actions.DeleteHost">Delete Host</x:String>
+    <x:String x:Key="Host.Actions.ClearAll">Clear All</x:String>
+    <x:String x:Key="Host.Actions.SaveHosts">Save Hosts</x:String>
+    <x:String x:Key="Host.Actions.ImportHosts">Import Hosts</x:String>
+    <x:String x:Key="Host.Actions.ResolveDomain">Resolve Domain</x:String>
+    <x:String x:Key="Host.Actions.EditHostTip">Edit the selected host entry inline in the table.</x:String>
+
+    <x:String x:Key="Cdn.Actions.LoadCdnHosts">Load CDN Hosts</x:String>
+    <x:String x:Key="Cdn.Actions.SaveCdnHosts">Save CDN Hosts</x:String>
+    <x:String x:Key="Cdn.Actions.AddCustomDomain">Add Custom Domain</x:String>
+    <x:String x:Key="Cdn.Actions.DeleteCustomDomain">Delete Custom Domain</x:String>
+    <x:String x:Key="Cdn.Actions.ApplyCdnIp">Apply CDN IP</x:String>
+    <x:String x:Key="Cdn.Actions.ValidateIp">Validate IP</x:String>
+    <x:String x:Key="Cdn.Actions.AddCustomDomainTip">Add a custom Akamai CDN domain in the custom domain box below.</x:String>
+    <x:String x:Key="Cdn.Actions.DeleteCustomDomainTip">Clear the custom domain box below to remove all custom domains.</x:String>
+    <x:String x:Key="Cdn.Actions.ApplyCdnIpTip">Save the current CDN IP to apply it to all listed domains.</x:String>
+    <x:String x:Key="Cdn.Actions.ValidateIpTip">Check whether the current CDN IP is valid before saving.</x:String>
+
+    <x:String x:Key="Storage.Actions.ScanDrives">Scan Drives</x:String>
+    <x:String x:Key="Storage.Actions.OpenPackage">Open Package</x:String>
+    <x:String x:Key="Storage.Actions.ProcessDownloadUrl">Process Download URL</x:String>
+    <x:String x:Key="Storage.Actions.CopyContentId">Copy Content ID</x:String>
+    <x:String x:Key="Storage.Actions.RenamePackage">Rename Package</x:String>
+    <x:String x:Key="Storage.Actions.QueryContentId">Query Content ID</x:String>
+    <x:String x:Key="Storage.Actions.OpenRepairGuide">Open Repair Guide</x:String>
+    <x:String x:Key="Storage.Actions.SwitchToXboxMode">Switch to Xbox Mode</x:String>
+    <x:String x:Key="Storage.Actions.SwitchToPcMode">Switch to PC Mode</x:String>
+    <x:String x:Key="Storage.Actions.DestructiveWarning">Destructive operation — data may be lost. Confirm carefully.</x:String>
+
+    <x:String x:Key="Store.Actions.Search">Search</x:String>
+    <x:String x:Key="Store.Actions.Refresh">Refresh</x:String>
+    <x:String x:Key="Store.Actions.SelectMarket">Select Market / Region</x:String>
+    <x:String x:Key="Store.Actions.SelectCurrency">Select Currency</x:String>
+    <x:String x:Key="Store.Actions.QueryProduct">Query Product</x:String>
+    <x:String x:Key="Store.Actions.RefreshGamePass">Refresh Game Pass</x:String>
+    <x:String x:Key="Store.Actions.SelectProduct">Select Product</x:String>
+    <x:String x:Key="Store.Actions.ViewPackageDetails">View Package Details</x:String>
+    <x:String x:Key="Store.Actions.PriceComparison">Price Comparison</x:String>
+    <x:String x:Key="Store.Actions.CopyDownloadLink">Copy Download Link</x:String>
+    <x:String x:Key="Store.Actions.ShowAllFiles">Show All Download Files</x:String>
+    <x:String x:Key="Store.Actions.RefreshGamePassTip">Reload the Game Pass lists from the server.</x:String>
+
+    <x:String x:Key="Tools.Actions.RefreshDrives">Refresh Drives</x:String>
+    <x:String x:Key="Tools.Actions.SelectInstallDrive">Select Installation Drive</x:String>
+    <x:String x:Key="Tools.Actions.InstallAppx">Install AppX</x:String>
+    <x:String x:Key="Tools.Actions.RefreshUsbDrives">Refresh USB Drives</x:String>
+    <x:String x:Key="Tools.Actions.CheckUsbDrive">Check USB Drive</x:String>
+    <x:String x:Key="Tools.Actions.ConsoleRegionGoAbroad">Go Abroad</x:String>
+    <x:String x:Key="Tools.Actions.ConsoleRegionReturnHome">Return Home</x:String>
+    <x:String x:Key="Tools.Actions.ConsoleModel">Console Model</x:String>
+    <x:String x:Key="Tools.Actions.UsbLocation">USB Location</x:String>
+    <x:String x:Key="Tools.Actions.ConsoleRegionTitle">China Xbox Go Abroad / Return Home USB (Only supports China region Xbox consoles)</x:String>
+    <x:String x:Key="Tools.Actions.ConsoleRegionGuide">Instructions:&#x0a;1. Update the Xbox operating system to the latest version.&#x0a;2. Insert the prepared go-abroad / return-home USB into the Xbox, keep it online and restart the console.&#x0a;3. On the console, go to Settings - System - Language &amp; Region, select the corresponding country or region, then restart the console again.&#x0a;Tip: USB drives with hidden boot partitions may not be recognized by Xbox. The partition table type must be MBR, not GPT. The USB volume label cannot contain Chinese characters. System upgrades, power outages, etc. will automatically restore to the China region, requiring a console reset.</x:String>
 </ResourceDictionary>

@@ -1,4 +1,4 @@
-﻿<UserControl xmlns="https://github.com/avaloniaui"
+<UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
@@ -22,6 +22,7 @@
                          KeyDown="QueryUrl_OnKeyDown"
                          Text="{Binding QueryUrl}"/>
                 <ComboBox Grid.Row="0" Grid.Column="2" MinWidth="160"
+                          ToolTip.Tip="{DynamicResource Store.Actions.SelectMarket}"
                           ItemsSource="{Binding Markets}"
                           SelectedItem="{Binding SelectedMarket}">
                     <ComboBox.ItemTemplate>
@@ -30,10 +31,11 @@
                         </DataTemplate>
                     </ComboBox.ItemTemplate>
                 </ComboBox>
-                <Button x:Name="SubmitButton" Grid.Row="0" Grid.Column="3" MinWidth="100" HorizontalContentAlignment="Center" Content="{DynamicResource Store.Submit}"
+                <Button x:Name="SubmitButton" Grid.Row="0" Grid.Column="3" MinWidth="100" HorizontalContentAlignment="Center" Content="{DynamicResource Store.Actions.QueryProduct}"
+                        ToolTip.Tip="{DynamicResource Store.Actions.QueryProduct}"
                         Command="{Binding SubmitCommand}" />
 
-                <TextBlock Grid.Row="1" Grid.Column="0" VerticalAlignment="Center" Text="{DynamicResource Store.Search}"/>
+                <TextBlock Grid.Row="1" Grid.Column="0" VerticalAlignment="Center" Text="{DynamicResource Store.Actions.Search}"/>
                 <Grid Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="3" ColumnDefinitions="*,1.5*,1.5*" ColumnSpacing="5">
 
                     <StackPanel Grid.Column="0">
@@ -70,6 +72,7 @@
                     </StackPanel>
 
                     <ComboBox x:Name="Xgp1" Grid.Column="1" HorizontalAlignment="Stretch"
+                              ToolTip.Tip="{DynamicResource Store.Actions.RefreshGamePassTip}"
                               ItemsSource="{Binding GamePass1Mappings}"
                               SelectedItem="{Binding SelectedGamePass1}"
                               SelectionChanged="OnGamePass1SelectionChanged">
@@ -80,16 +83,22 @@
                         </ComboBox.ItemTemplate>
                     </ComboBox>
 
-                    <ComboBox x:Name="Xgp2" Grid.Column="2" HorizontalAlignment="Stretch"
-                              ItemsSource="{Binding GamePass2Mappings}"
-                              SelectedItem="{Binding SelectedGamePass2}"
-                              SelectionChanged="OnGamePass2SelectionChanged">
-                        <ComboBox.ItemTemplate>
-                            <DataTemplate x:DataType="store:GamePassEntry">
-                                <TextBlock Text="{Binding Title}" MaxWidth="{Binding $parent[ListBoxItem].Bounds.Width}"/>
-                            </DataTemplate>
-                        </ComboBox.ItemTemplate>
-                    </ComboBox>
+                    <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="5">
+                        <ComboBox x:Name="Xgp2" HorizontalAlignment="Stretch"
+                                  ToolTip.Tip="{DynamicResource Store.Actions.RefreshGamePassTip}"
+                                  ItemsSource="{Binding GamePass2Mappings}"
+                                  SelectedItem="{Binding SelectedGamePass2}"
+                                  SelectionChanged="OnGamePass2SelectionChanged">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate x:DataType="store:GamePassEntry">
+                                    <TextBlock Text="{Binding Title}" MaxWidth="{Binding $parent[ListBoxItem].Bounds.Width}"/>
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+                        <Button Content="{DynamicResource Store.Actions.RefreshGamePass}"
+                                ToolTip.Tip="{DynamicResource Store.Actions.RefreshGamePassTip}"
+                                Command="{Binding RefreshGamePassCommand}"/>
+                    </StackPanel>
                 </Grid>
 
             </Grid>
@@ -146,6 +155,7 @@
                         <TextBox Grid.Column="1" Text="{Binding Title}"/>
                         <ComboBox Grid.Row="0" Grid.Column="2" Width="250"
                                   Foreground="{DynamicResource Green}"
+                                  ToolTip.Tip="{DynamicResource Store.Actions.SelectProduct}"
                                   ItemsSource="{Binding BundledMappings}"
                                   SelectedIndex="{Binding SelectedBundledIndex}"
                                   SelectionChanged="OnProductSelectionChanged">
@@ -202,6 +212,7 @@
                         <TextBox Grid.Column="1" Text="{Binding Price}"/>
                         <Button Grid.Column="2" Classes="LinkLabel"
                                 IsEnabled="{Binding IsEnablePriceComparison}"
+                                ToolTip.Tip="{DynamicResource Store.Actions.PriceComparison}"
                                 Click="ShowPriceComparisonAsync">
                             <TextBlock Text="{DynamicResource Store.PriceComparison}" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"/>
                         </Button>

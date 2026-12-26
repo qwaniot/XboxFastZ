@@ -181,21 +181,28 @@ public static class EndpointSelectorService
         var tasks = domains.Select(async domain =>
         {
             if (cts.IsCancellationRequested) return;
+
+            var resolverTasks = new List<Task<List<IPAddress>?>>
+            {
+                DnsHelper.CurrentDoH is { } doh
+                    ? DnsHelper.ResolveDohAsync(domain, doh)
+                    : DnsHelper.ResolveDnsAsync(domain)
+            };
+            foreach (var resolver in DnsHelper.PublicDnsResolvers)
+                resolverTasks.Add(DnsHelper.ResolveDnsAsync(domain, resolver));
+
             try
             {
-                // Prefer DoH when configured, otherwise system DNS — same helpers
-                // used by the existing resolve-domain workflow.
-                List<IPAddress>? addresses = null;
-                if (DnsHelper.CurrentDoH is { } doh)
-                    addresses = await DnsHelper.ResolveDohAsync(domain, doh);
-                addresses ??= await DnsHelper.ResolveDnsAsync(domain);
-
-                if (addresses is null) return;
-                foreach (var ip in addresses)
+                var allResults = await Task.WhenAll(resolverTasks);
+                foreach (var addresses in allResults)
                 {
-                    if (ip.AddressFamily != System.Net.Sockets.AddressFamily.InterNetwork) continue; // IPv4 only for the override workflow
-                    if (seen.TryAdd(ip, 0))
-                        bag.Add(new IpItem { Ip = ip.ToString(), Location = domain });
+                    if (addresses is null) continue;
+                    foreach (var ip in addresses)
+                    {
+                        if (ip.AddressFamily != System.Net.Sockets.AddressFamily.InterNetwork) continue; // IPv4 only for the override workflow
+                        if (seen.TryAdd(ip, 0))
+                            bag.Add(new IpItem { Ip = ip.ToString(), Location = domain });
+                    }
                 }
             }
             catch
@@ -229,7 +236,6 @@ public static class EndpointSelectorService
         cts.CancelAfter(PingStageTimeout);
 
         var bag = new ConcurrentBag<IpItem>();
-        var successCount = 0;
 
         var startSignal = new TaskCompletionSource<bool>();
 
@@ -244,13 +250,7 @@ public static class EndpointSelectorService
             {
                 await SpeedTestService.PingAsync(item, ip, cts.Token);
                 if (item.RoundtripTime.HasValue)
-                {
-                    var current = Interlocked.Increment(ref successCount);
-                    if (current <= MaxReachableCandidates)
-                        bag.Add(item);
-                    if (current == MaxReachableCandidates)
-                        _ = cts.CancelAsync();
-                }
+                    bag.Add(item);
             }
             catch
             {
@@ -269,12 +269,17 @@ public static class EndpointSelectorService
             // ignored
         }
 
-        if (bag.Count >= 5)
-            return [.. bag];
+        var sortedReachable = bag
+            .OrderBy(i => i.RoundtripTime ?? long.MaxValue)
+            .Take(MaxReachableCandidates)
+            .ToList();
+
+        if (sortedReachable.Count >= 5)
+            return sortedReachable;
 
         // Too few pings succeeded; keep whichever succeeded, plus a few random
         // candidates so the next stage still has something to probe.
-        var fallback = bag.ToList();
+        var fallback = sortedReachable.ToList();
         if (fallback.Count < 5)
         {
             var extra = candidates
@@ -298,7 +303,7 @@ public static class EndpointSelectorService
         CancellationToken cancellationToken)
     {
         using var cts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
-        cts.CancelAfter(HttpLatencyTimeout);
+        cts.CancelAfter(TimeSpan.FromMilliseconds(HttpLatencyTimeout.TotalMilliseconds * HttpLatencyProbes));
 
         var results = new ConcurrentBag<EndpointRank>();
 
@@ -352,10 +357,9 @@ public static class EndpointSelectorService
     }
 
     /// <summary>
-    /// Stage 4: small ranged speed test on the finalists. Downloads at most
-    /// <see cref="SpeedTestRangeBytes"/> per candidate (not the full 30/50 MB
-    /// used by the Speed Test tab) to minimize bandwidth while still producing
-    /// a comparable throughput figure.
+    /// Stage 4: small ranged speed test on the finalists. Runs finalists
+    /// sequentially so they do not compete for the same download bandwidth, and
+    /// stops each probe after 3 seconds once a stable throughput reading exists.
     /// </summary>
     private static async Task<List<EndpointRank>> SpeedTestRankAsync(
         List<EndpointRank> finalists,
@@ -363,16 +367,15 @@ public static class EndpointSelectorService
         string userAgent,
         CancellationToken cancellationToken)
     {
-        using var cts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
-        cts.CancelAfter(SpeedTestStageTimeout);
+        var updated = new List<EndpointRank>();
+        var probeReadLimit = TimeSpan.FromSeconds(3);
 
-        var updated = new ConcurrentBag<EndpointRank>();
-
-        var tasks = finalists.Select(async rank =>
+        foreach (var rank in finalists)
         {
-            if (!IPAddress.TryParse(rank.Item.Ip, out var ip)) return;
+            if (cancellationToken.IsCancellationRequested) break;
+            if (!IPAddress.TryParse(rank.Item.Ip, out var ip)) continue;
 
-            using var probe = CancellationTokenSource.CreateLinkedTokenSource(cts.Token);
+            using var probe = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
             probe.CancelAfter(SpeedTestStageTimeout);
 
             var (response, _) = await HttpClientHelper.MeasureHttpLatencyAsync(
@@ -382,7 +385,7 @@ public static class EndpointSelectorService
                 token: probe.Token);
 
             if (response is null)
-                return;
+                continue;
 
             try
             {
@@ -398,6 +401,7 @@ public static class EndpointSelectorService
                     var read = await stream.ReadAsync(buffer.AsMemory(0, buffer.Length), probe.Token);
                     if (read == 0) break;
                     totalBytes += read;
+                    if (sw.Elapsed >= probeReadLimit) break;
                 }
 
                 sw.Stop();
@@ -415,17 +419,8 @@ public static class EndpointSelectorService
             {
                 response.Dispose();
             }
-        }).ToList();
-
-        try
-        {
-            await Task.WhenAll(tasks);
-        }
-        catch (OperationCanceledException)
-        {
-            // ignored
         }
 
-        return [.. updated];
+        return updated;
     }
 }

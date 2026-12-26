@@ -149,6 +149,18 @@ public partial class StoreViewModel : ObservableObject
         _ = ReloadGamePassListAsync(token);
     }
 
+    /// <summary>
+    /// Exposes the existing <see cref="ReloadGamePass"/> logic as a bindable command
+    /// for the “Refresh Game Pass” button. Resets the rate-limit guard so an
+    /// explicit user refresh always reloads the lists.
+    /// </summary>
+    [RelayCommand]
+    public void RefreshGamePass()
+    {
+        NextXgpUpdated = DateTime.MinValue;
+        ReloadGamePass();
+    }
+
     private async Task ReloadGamePassListAsync(CancellationToken token)
     {
         SetGamePassLoadingState();
@@ -828,7 +840,7 @@ public partial class StoreViewModel : ObservableObject
 
                 }, token));
             }
-            
+
             try
             {
                 await Task.WhenAll(tasks);

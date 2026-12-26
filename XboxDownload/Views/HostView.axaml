@@ -11,7 +11,7 @@
     <Grid ColumnDefinitions="*,200,*" RowDefinitions="*,Auto" x:DataType="vm:HostViewModel">
         <Border Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="3">
             <HeaderedContentControl Header="{DynamicResource Host.CustomHostRules}">
-                <DataGrid CanUserSortColumns="False" CanUserResizeColumns="True" GridLinesVisibility="All"
+                <DataGrid x:Name="HostDataGrid" CanUserSortColumns="False" CanUserResizeColumns="True" GridLinesVisibility="All"
                           ItemsSource="{Binding HostMappings}"
                           SelectedItem="{Binding SelectedEntry}">
                     <DataGrid.Styles>
@@ -43,31 +43,40 @@
             </HeaderedContentControl>
         </Border>
 
-        <StackPanel Grid.Row="1" Grid.Column="0" Orientation="Horizontal" Spacing="10">
-            <Button Classes="LinkLabel" Command="{Binding AddHostCommand}">
-                <TextBlock Text="{DynamicResource Host.AddNewRow}" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"/>
-            </Button>
-            <Button Classes="LinkLabel" Command="{Binding ClearAllCommand}">
-                <TextBlock Text="{DynamicResource Host.ClearAll}" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"/>
-            </Button>
+        <StackPanel Grid.Row="1" Grid.Column="0" Orientation="Horizontal" Spacing="8">
+            <Button Content="{DynamicResource Host.Actions.LoadHosts}"
+                    ToolTip.Tip="{DynamicResource Host.Actions.LoadHosts}"
+                    Command="{Binding LoadHostsFromJsonCommand}"/>
+            <Button Content="{DynamicResource Host.Actions.AddHost}"
+                    ToolTip.Tip="{DynamicResource Host.Actions.AddHost}"
+                    Command="{Binding AddHostCommand}"/>
+            <Button Content="{DynamicResource Host.Actions.EditHost}"
+                    ToolTip.Tip="{DynamicResource Host.Actions.EditHostTip}"
+                    IsEnabled="{Binding SelectedEntry, Converter={x:Static ObjectConverters.IsNotNull}}"
+                    Click="OnEditHostClick"/>
+            <Button Content="{DynamicResource Host.Actions.DeleteHost}"
+                    ToolTip.Tip="{DynamicResource Host.Actions.DeleteHost}"
+                    IsEnabled="{Binding SelectedEntry, Converter={x:Static ObjectConverters.IsNotNull}}"
+                    Command="{Binding DeleteEntryCommand}"/>
+            <Button Content="{DynamicResource Host.Actions.ClearAll}"
+                    ToolTip.Tip="{DynamicResource Host.Actions.ClearAll}"
+                    Command="{Binding ClearAllCommand}"/>
         </StackPanel>
 
         <StackPanel Grid.Column="1" Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,10" Spacing="10">
             <Button MinWidth="80" HorizontalContentAlignment="Center"
-                    Content="{DynamicResource Host.Save}"
+                    Content="{DynamicResource Host.Actions.SaveHosts}"
+                    ToolTip.Tip="{DynamicResource Host.Actions.SaveHosts}"
                     Command="{Binding SaveHostToJsonCommand}"/>
-            <Button MinWidth="80" HorizontalContentAlignment="Center"
-                    Content="{DynamicResource Host.Reset}"
-                    Command="{Binding LoadHostsFromJsonCommand}"/>
         </StackPanel>
 
-        <StackPanel Grid.Row="1" Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10">
-            <Button Classes="LinkLabel" Click="ShowResolveDomainDialogAsync">
-                <TextBlock Text="{DynamicResource Host.ResolveDomain}" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"/>
-            </Button>
-            <Button Classes="LinkLabel" Click="ShowImportHostDialogAsync">
-                <TextBlock Text="{DynamicResource Host.ImportHost}" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"/>
-            </Button>
+        <StackPanel Grid.Row="1" Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
+            <Button Content="{DynamicResource Host.Actions.ResolveDomain}"
+                    ToolTip.Tip="{DynamicResource Host.Actions.ResolveDomain}"
+                    Click="ShowResolveDomainDialogAsync"/>
+            <Button Content="{DynamicResource Host.Actions.ImportHosts}"
+                    ToolTip.Tip="{DynamicResource Host.Actions.ImportHosts}"
+                    Click="ShowImportHostDialogAsync"/>
         </StackPanel>
     </Grid>
 </UserControl>

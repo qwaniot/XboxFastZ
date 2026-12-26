@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -26,7 +26,7 @@ public partial class CdnViewModel : ObservableObject
     public partial string AkamaiHost1 { get; set; } = string.Empty;
 
     [ObservableProperty]
-    private partial string AkamaiHost2 { get; set; } = string.Empty;
+    public partial string AkamaiHost2 { get; set; } = string.Empty;
 
     public CdnViewModel(ServiceViewModel serviceViewModel)
     {

@@ -125,7 +125,6 @@ public static class SpeedTestService
         cts.CancelAfter(TimeSpan.FromSeconds(3));
 
         var bag = new ConcurrentBag<IpItem>();
-        var successCount = 0;
 
         var startSignal = new TaskCompletionSource<bool>();
 
@@ -142,14 +141,7 @@ public static class SpeedTestService
                 {
                     item.Ttl = reply.Options?.Ttl;
                     item.RoundtripTime = reply.RoundtripTime;
-
-                    var current = Interlocked.Increment(ref successCount);
-
-                    if (current <= 10)
-                        bag.Add(item);
-
-                    if (current == 10)
-                        _ = cts.CancelAsync();
+                    bag.Add(item);
                 }
             }
             catch
@@ -169,8 +161,12 @@ public static class SpeedTestService
             // ignored
         }
 
-        // 返回结果
-        return bag.Count >= 5 ? [.. bag] : [.. items.OrderBy(_ => Random.Shared.Next()).Take(30)];
+        var sorted = bag
+            .OrderBy(i => i.RoundtripTime ?? long.MaxValue)
+            .Take(10)
+            .ToList();
+
+        return sorted.Count >= 5 ? sorted : [.. items.OrderBy(_ => Random.Shared.Next()).Take(30)];
     }
 
     public static async Task PingAndTestAsync(IpItem item, Uri uri, long rangeTo, TimeSpan timeout, string userAgent, CancellationToken token)
@@ -186,7 +182,7 @@ public static class SpeedTestService
         Task? speedTask = null;
         if (!token.IsCancellationRequested)
         {
-            speedTask = TestDownloadSpeedAsync(item, uri, rangeTo, timeout, userAgent, token);
+            speedTask = TestDownloadSpeedAsync(item, ip, uri, rangeTo, timeout, userAgent, token);
         }
 
         if (speedTask is not null)
@@ -216,7 +212,7 @@ public static class SpeedTestService
         }
     }
 
-    private static async Task TestDownloadSpeedAsync(IpItem item, Uri uri, long rangeTo, TimeSpan timeout, string userAgent, CancellationToken token)
+    private static async Task TestDownloadSpeedAsync(IpItem item, IPAddress ip, Uri uri, long rangeTo, TimeSpan timeout, string userAgent, CancellationToken token)
     {
         using var cts = CancellationTokenSource.CreateLinkedTokenSource(token);
         cts.CancelAfter(timeout);
@@ -225,11 +221,12 @@ public static class SpeedTestService
 
         var (response, _) = await HttpClientHelper.MeasureHttpLatencyAsync(
                 uri,
-                IPAddress.Parse(item.Ip),
+                ip,
                 timeout,
+                rangeFrom: 0,
                 rangeTo: rangeTo,
                 userAgent: userAgent,
-                token: token);
+                token: cts.Token);
 
         if (response != null)
         {

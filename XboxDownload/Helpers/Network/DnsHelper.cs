@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Linq;
 using System.Net;
@@ -14,6 +15,8 @@ public static class DnsHelper
 {
     public static DoHServer? CurrentDoH { get; set; }
     public const string DohProxyHost = "dh1.skydevil.xyz", DohProxyIp = "104.21.45.47"; //172.67.209.179
+    public static readonly string[] PublicDnsResolvers = ["1.1.1.1", "8.8.8.8", "9.9.9.9"];
+    private static readonly ConcurrentDictionary<string, LookupClient> LookupClients = new(StringComparer.Ordinal);
 
     public static string FormatIpForUrl(IPAddress ip) => ip.AddressFamily == AddressFamily.InterNetworkV6 ? $"[{ip}]" : ip.ToString();
 
@@ -106,14 +109,13 @@ public static class DnsHelper
 
     public static async Task<List<IPAddress>?> ResolveDnsAsync(string queryName, string? dnsIp = null, bool preferIPv6 = false)
     {
-        LookupClient lookup;
-        if (string.IsNullOrWhiteSpace(dnsIp))
+        var cacheKey = string.IsNullOrWhiteSpace(dnsIp) ? "__system__" : dnsIp.Trim();
+        var lookup = LookupClients.GetOrAdd(cacheKey, static key =>
         {
-            lookup = new LookupClient();
-        }
-        else
-        {
-            var options = new LookupClientOptions(IPAddress.Parse(dnsIp))
+            if (key == "__system__")
+                return new LookupClient();
+
+            var options = new LookupClientOptions(IPAddress.Parse(key))
             {
                 Timeout = TimeSpan.FromSeconds(3),
                 Retries = 1,
@@ -121,8 +123,8 @@ public static class DnsHelper
                 ContinueOnDnsError = false,
                 ThrowDnsErrors = false
             };
-            lookup = new LookupClient(options);
-        }
+            return new LookupClient(options);
+        });
 
         try
         {

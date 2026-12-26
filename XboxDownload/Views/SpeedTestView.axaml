@@ -8,8 +8,31 @@
               x:Class="XboxDownload.Views.SpeedTestView"
               x:CompileBindings="False">
 
-    <Grid RowDefinitions="*,Auto">
-        <Border>
+    <Grid RowDefinitions="Auto,*,Auto">
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="5" Margin="0,0,0,4" x:DataType="vm:SpeedTestViewModel">
+            <Button Content="{DynamicResource SpeedTest.Actions.DiscoverCandidates}"
+                    ToolTip.Tip="{DynamicResource SpeedTest.Actions.DiscoverCandidates}"
+                    IsEnabled="{Binding IsImportEnabled}"
+                    Command="{Binding LoadIpCommand}"/>
+            <Button Content="{DynamicResource SpeedTest.Actions.SelectAll}"
+                    ToolTip.Tip="{DynamicResource SpeedTest.Actions.SelectAll}"
+                    IsEnabled="{Binding !IsSpeedTest}"
+                    Command="{Binding ToggleSelectAllCommand}" CommandParameter="True"/>
+            <Button Content="{DynamicResource SpeedTest.Actions.SelectNone}"
+                    ToolTip.Tip="{DynamicResource SpeedTest.Actions.SelectNone}"
+                    IsEnabled="{Binding !IsSpeedTest}"
+                    Command="{Binding ToggleSelectAllCommand}" CommandParameter="False"/>
+            <Button Content="{DynamicResource SpeedTest.Actions.ClearFilters}"
+                    ToolTip.Tip="{DynamicResource SpeedTest.Actions.ClearFilters}"
+                    IsEnabled="{Binding !IsSpeedTest}"
+                    Command="{Binding FilterByLocationCommand}"/>
+            <TextBlock VerticalAlignment="Center" Margin="10,0,0,0"
+                       Text="{DynamicResource SpeedTest.Actions.SelectedIp}: "/>
+            <TextBlock VerticalAlignment="Center" FontWeight="Bold"
+                       Text="{Binding SelectedItem.Ip, FallbackValue={DynamicResource SpeedTest.Actions.NoSelection}, TargetNullValue={DynamicResource SpeedTest.Actions.NoSelection}}"/>
+        </StackPanel>
+
+        <Border Grid.Row="1">
             <HeaderedContentControl Header="{Binding HeaderText}">
                 <DataGrid x:Name="MyDataGrid" AutoGenerateColumns="False" GridLinesVisibility="All" CanUserResizeColumns="True" Sorting="MyDataGrid_Sorting"
                           ItemsSource="{Binding IpItems}"
@@ -206,7 +229,7 @@
             </HeaderedContentControl>
         </Border>
 
-        <Border Grid.Row="1" Padding="0,2">
+        <Border Grid.Row="2" Padding="0,2">
             <StackPanel>
                 <Grid ColumnDefinitions="*,Auto">
                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Grid.Column="0">
@@ -238,18 +261,18 @@
                             <TextBlock Text="{DynamicResource SpeedTest.SelectNone}"
                                        Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"/>
                         </Button>
-                    </StackPanel>
-
-                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Grid.Column="1" Spacing="5">
-                        <TextBox VerticalAlignment="Center" Width="140" MaxLength="16" KeyDown="OnLocationQueryKeyDown"
+                        <TextBox VerticalAlignment="Center" Width="140" MaxLength="16" Margin="10,0,0,0" KeyDown="OnLocationQueryKeyDown"
                                  Text="{Binding SearchLocation}"
                                  PlaceholderText="{DynamicResource SpeedTest.SearchLocationHint}"
                                  IsEnabled="{Binding !IsSpeedTest}"/>
-                        <Button VerticalContentAlignment="Center"
+                        <Button VerticalContentAlignment="Center" Margin="5,0,0,0"
                                 Content="{DynamicResource SpeedTest.Search}"
                                 IsEnabled="{Binding !IsSpeedTest}"
                                 Command="{Binding FilterByLocationCommand}"/>
+                    </StackPanel>
 
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Grid.Column="1" Spacing="5">
+                        <TextBlock VerticalAlignment="Center" Text="{DynamicResource SpeedTest.Actions.TestCategory}"/>
                         <ComboBox VerticalContentAlignment="Center" MinWidth="325"
                                   IsEnabled="{Binding IsImportEnabled}"
                                   ItemsSource="{Binding ImportOptions}"
@@ -265,7 +288,7 @@
 
                 <Grid ColumnDefinitions="*,Auto">
                     <StackPanel Orientation="Horizontal" Grid.Column="0">
-                        <TextBlock VerticalAlignment="Center" Text="{DynamicResource SpeedTest.DownloadTestFile}"/>
+                        <TextBlock VerticalAlignment="Center" Text="{DynamicResource SpeedTest.Actions.TestFile}"/>
                         <ItemsControl ItemsSource="{Binding SpeedTestFiles}">
                             <ItemsControl.ItemsPanel>
                                 <ItemsPanelTemplate>
@@ -288,32 +311,92 @@
                     </StackPanel>
 
                     <StackPanel Orientation="Horizontal" Grid.Column="1" Margin="0 1" Spacing="5">
-                        <CheckBox Content="上传" ToolTip.Tip="当某 Akamai IP 节点对中国大陆的测试下载速度超过 20MB/s 时，系统将自动收录该 IP 至优选列表。（仅收录香港、台湾、日本、韩国、新加坡地区的 IP，非中国大陆用户请勿启用此功能））"
+                        <CheckBox Content="{DynamicResource SpeedTest.Actions.UploadPreferredAkamai}" ToolTip.Tip="当某 Akamai IP 节点对中国大陆的测试下载速度超过 20MB/s 时，系统将自动收录该 IP 至优选列表。（仅收录香港、台湾、日本、韩国、新加坡地区的 IP，非中国大陆用户请勿启用此功能））"
                                   IsVisible="{Binding UploadAkamaiIpsVisible}"
                                   IsChecked="{Binding UploadAkamaiIpsEnabled}"/>
-                        <Button Classes="LinkLabel" Command="{Binding ClearHostsCommand}">
+                        <Button Classes="LinkLabel" Command="{Binding ClearHostsCommand}"
+                                ToolTip.Tip="{DynamicResource SpeedTest.Actions.ClearGeneratedHosts}">
                             <TextBlock Text="{DynamicResource SpeedTest.ClearHosts}" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"/>
                         </Button>
-                        <Button Classes="LinkLabel" Click="ShowEditHostsDialogAsync">
+                        <Button Classes="LinkLabel" Click="ShowEditHostsDialogAsync"
+                                ToolTip.Tip="{DynamicResource SpeedTest.EditHosts}">
                             <TextBlock Text="{DynamicResource SpeedTest.EditHosts}" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"/>
                         </Button>
-                        <TextBlock VerticalAlignment="Center" Text="{DynamicResource SpeedTest.Timeout}"/>
+                        <TextBlock VerticalAlignment="Center" Text="{DynamicResource SpeedTest.Actions.Timeout}"/>
                         <ComboBox ItemsSource="{Binding TimeoutOptions}" SelectedItem="{Binding SelectedTimeout}" IsEnabled="{Binding !IsSpeedTest}"/>
                     </StackPanel>
                 </Grid>
 
                 <Grid ColumnDefinitions="*,Auto,Auto">
-                    <TextBox Grid.Column="0" Height="50" MaxLength="2083" Margin="0 0 2 0" AcceptsReturn="True" TextWrapping="Wrap" IsEnabled="{Binding !IsSpeedTest}" Text="{Binding TargetTestUrl}" PlaceholderText="{Binding WatermarkText}"/>
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="{DynamicResource SpeedTest.Actions.CustomTargetUrl}" Opacity="0.7" FontSize="11"/>
+                        <TextBox Height="32" MaxLength="2083" Margin="0 0 2 0" AcceptsReturn="True" TextWrapping="Wrap" IsEnabled="{Binding !IsSpeedTest}" Text="{Binding TargetTestUrl}" PlaceholderText="{Binding WatermarkText}"/>
+                    </StackPanel>
                     <Button Grid.Column="1" Height="50" MinWidth="100" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Content="{DynamicResource SpeedTest.StartTest}" Command="{Binding StartSpeedTestCommand}" IsVisible="{Binding !IsSpeedTest}"/>
                     <Button Grid.Column="2" Height="50" MinWidth="100" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Content="{DynamicResource SpeedTest.StopTest}" Command="{Binding StopSpeedTestCommand}" IsVisible="{Binding IsSpeedTest}"/>
                 </Grid>
 
-                <Grid ColumnDefinitions="*,Auto,Auto,Auto" Margin="0,2,0,0">
-                    <TextBlock Grid.Column="0" Text="{Binding DiagnosticsText}" TextWrapping="Wrap" MaxHeight="56" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
-                    <Button Grid.Column="1" Content="{DynamicResource SpeedTest.Diagnostics.Run}" Command="{Binding RunDiagnosticsCommand}" CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=UserControl}}" IsVisible="{Binding !IsDiagnosticsRunning}"/>
-                    <Button Grid.Column="1" Content="{DynamicResource SpeedTest.Diagnostics.Cancel}" Command="{Binding CancelDiagnosticsCommand}" IsVisible="{Binding IsDiagnosticsRunning}"/>
-                    <Button Grid.Column="2" Content="{DynamicResource SpeedTest.Diagnostics.Copy}" Command="{Binding CopyDiagnosticsCommand}" CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=UserControl}}" IsEnabled="{Binding !IsDiagnosticsRunning}"/>
-                    <Button Grid.Column="3" Content="{DynamicResource SpeedTest.Diagnostics.Export}" Command="{Binding ExportDiagnosticsCommand}" CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=UserControl}}" IsEnabled="{Binding !IsDiagnosticsRunning}"/>
+                <Grid ColumnDefinitions="*,Auto,Auto,Auto,Auto" Margin="0,2,0,0">
+                    <TextBlock Grid.Column="0" Text="{Binding DiagnosticsText}" TextWrapping="Wrap" MaxHeight="120" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                    <Menu Grid.Column="1" VerticalAlignment="Center" Margin="0,0,5,0">
+                        <MenuItem Header="{DynamicResource SpeedTest.Actions.Actions}" ToolTip.Tip="{DynamicResource SpeedTest.Actions.ApplyIpTip}">
+                            <MenuItem Header="{DynamicResource SpeedTest.Actions.CopyIp}"
+                                      Command="{Binding CopyIpCommand}"
+                                      CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=UserControl}}"/>
+                            <Separator/>
+                            <MenuItem Header="{DynamicResource SpeedTest.Actions.ApplyXboxGlobal}"
+                                      IsVisible="{Binding IsAkamaiVisible}"
+                                      Command="{Binding CustomIpCommand}" CommandParameter="XboxGlobal"/>
+                            <MenuItem Header="{DynamicResource SpeedTest.Actions.ApplyXboxCn1}"
+                                      IsVisible="{Binding IsXboxCn1Visible}"
+                                      Command="{Binding CustomIpCommand}" CommandParameter="XboxCn1"/>
+                            <MenuItem Header="{DynamicResource SpeedTest.Actions.ApplyXboxCn2}"
+                                      IsVisible="{Binding IsXboxCn2Visible}"
+                                      Command="{Binding CustomIpCommand}" CommandParameter="XboxCn2"/>
+                            <MenuItem Header="{DynamicResource SpeedTest.Actions.ApplyXboxApp}"
+                                      IsVisible="{Binding IsXboxAppVisible}"
+                                      Command="{Binding CustomIpCommand}" CommandParameter="XboxApp"/>
+                            <Separator IsVisible="{Binding IsXboxSeparatorVisible}"/>
+                            <MenuItem Header="{DynamicResource SpeedTest.Actions.ApplyPlayStation}"
+                                      IsVisible="{Binding IsPsVisible}"
+                                      Command="{Binding CustomIpCommand}" CommandParameter="Ps"/>
+                            <MenuItem Header="{DynamicResource SpeedTest.Actions.ApplyNintendo}"
+                                      IsVisible="{Binding IsAkamaiVisible}"
+                                      Command="{Binding CustomIpCommand}" CommandParameter="Ns"/>
+                            <Separator IsVisible="{Binding IsPsSeparatorVisible}"/>
+                            <MenuItem Header="{DynamicResource SpeedTest.Actions.ApplyEA}"
+                                      IsVisible="{Binding IsAkamaiVisible}"
+                                      Command="{Binding CustomIpCommand}" CommandParameter="Ea"/>
+                            <MenuItem Header="{DynamicResource SpeedTest.Actions.ApplyBattle}"
+                                      IsVisible="{Binding IsAkamaiVisible}"
+                                      Command="{Binding CustomIpCommand}" CommandParameter="Battle"/>
+                            <Separator IsVisible="{Binding IsAkamaiVisible}"/>
+                            <MenuItem Header="{DynamicResource SpeedTest.Actions.ApplyAkamaiCdn}"
+                                      IsVisible="{Binding IsAkamaiVisible}"
+                                      Command="{Binding CustomIpCommand}" CommandParameter="Akamai"/>
+                        </MenuItem>
+                        <MenuItem Header="{DynamicResource SpeedTest.Actions.AdvancedActions}">
+                            <MenuItem Header="{DynamicResource SpeedTest.Actions.WriteHosts}"
+                                      Command="{Binding WriteHostsCommand}"/>
+                            <MenuItem Header="{DynamicResource SpeedTest.Actions.ClearGeneratedHosts}"
+                                      Command="{Binding ClearHostsCommand}"/>
+                            <Separator/>
+                            <MenuItem Header="{DynamicResource SpeedTest.Actions.ExportHosts}"
+                                      Command="{Binding ExportHostsCommand}"
+                                      CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=UserControl}}"/>
+                            <MenuItem Header="{DynamicResource SpeedTest.Actions.ExportDnsmasq}"
+                                      Command="{Binding ExportDnsmasqCommand}"
+                                      CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=UserControl}}"/>
+                            <Separator/>
+                            <MenuItem Header="{DynamicResource SpeedTest.Actions.UploadPreferredAkamai}"
+                                      IsVisible="{Binding UploadAkamaiIpsVisible}"
+                                      IsChecked="{Binding UploadAkamaiIpsEnabled}"/>
+                        </MenuItem>
+                    </Menu>
+                    <Button Grid.Column="2" Content="{DynamicResource SpeedTest.Diagnostics.Run}" Command="{Binding RunDiagnosticsCommand}" CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=UserControl}}" IsVisible="{Binding !IsDiagnosticsRunning}"/>
+                    <Button Grid.Column="2" Content="{DynamicResource SpeedTest.Diagnostics.Cancel}" Command="{Binding CancelDiagnosticsCommand}" IsVisible="{Binding IsDiagnosticsRunning}"/>
+                    <Button Grid.Column="3" Content="{DynamicResource SpeedTest.Diagnostics.Copy}" Command="{Binding CopyDiagnosticsCommand}" CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=UserControl}}" IsEnabled="{Binding !IsDiagnosticsRunning}"/>
+                    <Button Grid.Column="4" Content="{DynamicResource SpeedTest.Diagnostics.Export}" Command="{Binding ExportDiagnosticsCommand}" CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=UserControl}}" IsEnabled="{Binding !IsDiagnosticsRunning}"/>
                 </Grid>
             </StackPanel>
         </Border>

@@ -15,6 +15,7 @@ using System.Linq;
 using System.Net;
 using System.Reactive.Linq;
 using System.Reactive.Subjects;
+using System.Text;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using System.Text.RegularExpressions;
@@ -158,7 +159,7 @@ public partial class SpeedTestViewModel : ViewModelBase
 
         var filePath = PathHelper.GetResourceFilePath($"IP.{SelectedImportOption.Key}.txt");
         var fi = new FileInfo(filePath);
-        if (!fi.Exists || fi.LastAccessTimeUtc < DateTime.UtcNow.AddHours(-24))
+        if (!fi.Exists || fi.LastWriteTimeUtc < DateTime.UtcNow.AddHours(-24))
         {
             await UpdateService.DownloadIpAsync(fi);
         }
@@ -174,7 +175,7 @@ public partial class SpeedTestViewModel : ViewModelBase
 
         var isAkamai = SelectedImportOption.Key.StartsWith("Akamai");
 
-        if (isAkamai && App.Settings.Culture != "zh-Hans" || App.Settings.Culture == "zh-Hant")
+        if (isAkamai && App.Settings.Culture != "zh-Hans")
         {
             await TranslationLocation(items);
         }
@@ -230,7 +231,7 @@ public partial class SpeedTestViewModel : ViewModelBase
         else
         {
             var translationFile = new FileInfo(_translationPath);
-            if (!translationFile.Exists || translationFile.LastAccessTimeUtc < DateTime.UtcNow.AddDays(-7))
+            if (!translationFile.Exists || translationFile.LastWriteTimeUtc < DateTime.UtcNow.AddDays(-7))
             {
                 await UpdateService.DownloadIpAsync(translationFile, "{");
             }
@@ -498,7 +499,9 @@ public partial class SpeedTestViewModel : ViewModelBase
             ? "-"
             : $"{(result.AttemptCount - result.SuccessfulAttempts) * 100 / result.AttemptCount}%";
         var latency = result.AverageLatencyMilliseconds?.ToString() ?? "-";
-        return string.Format(
+
+        // Compact one-line report (preserved for backwards compatibility / clipboard)
+        var compact = string.Format(
             ResourceHelper.GetString("SpeedTest.Diagnostics.Report"),
             status,
             result.Host,
@@ -508,6 +511,24 @@ public partial class SpeedTestViewModel : ViewModelBase
             loss,
             result.Duration.TotalMilliseconds,
             result.FailureReason);
+
+        // Detailed multi-line report for clearer on-screen identification
+        var sb = new StringBuilder();
+        sb.AppendLine(compact);
+        sb.AppendLine();
+        sb.AppendLine($"{ResourceHelper.GetString("SpeedTest.Diagnostics.Endpoint")}: {result.Endpoint}");
+        sb.AppendLine($"{ResourceHelper.GetString("SpeedTest.Diagnostics.Host")}: {result.Host}");
+        sb.AppendLine($"{ResourceHelper.GetString("SpeedTest.Diagnostics.DnsStatus")}: {dns}");
+        sb.AppendLine($"{ResourceHelper.GetString("SpeedTest.Diagnostics.SelectedIp")}: {result.SelectedIp?.ToString() ?? "-"}");
+        sb.AppendLine($"{ResourceHelper.GetString("SpeedTest.Diagnostics.Attempts")}: {result.AttemptCount}");
+        sb.AppendLine($"{ResourceHelper.GetString("SpeedTest.Diagnostics.SuccessfulAttempts")}: {result.SuccessfulAttempts}");
+        sb.AppendLine($"{ResourceHelper.GetString("SpeedTest.Diagnostics.PacketLoss")}: {loss}");
+        sb.AppendLine($"{ResourceHelper.GetString("SpeedTest.Diagnostics.AverageLatency")}: {latency} ms");
+        sb.AppendLine($"{ResourceHelper.GetString("SpeedTest.Diagnostics.Duration")}: {result.Duration.TotalMilliseconds:F0} ms");
+        if (!string.IsNullOrWhiteSpace(result.FailureReason))
+            sb.AppendLine($"{ResourceHelper.GetString("SpeedTest.Diagnostics.FailureReason")}: {result.FailureReason}");
+
+        return sb.ToString().TrimEnd();
     }
 
     #region MenuItem
@@ -891,8 +912,6 @@ public partial class SpeedTestViewModel : ViewModelBase
 
                 await SpeedTestService.PingAndTestAsync(item, uri, rangeTo, timeout, userAgent, token);
             }
-
-            _ = UploadPreferredAkamaiIpsIfInChinaAsync();
         }
         else
         {
@@ -905,7 +924,7 @@ public partial class SpeedTestViewModel : ViewModelBase
                 if (token.IsCancellationRequested)
                     break;
 
-                if (!IPAddress.TryParse(item.Ip, out var ip)) return;
+                if (!IPAddress.TryParse(item.Ip, out var ip)) continue;
                 await SpeedTestService.PingAsync(item, ip, token);
             }
         }
@@ -938,8 +957,6 @@ public partial class SpeedTestViewModel : ViewModelBase
             var userAgent = uri.Host.EndsWith(".nintendo.net") ? "XboxDownload/Nintendo NX" : "XboxDownload";
 
             await SpeedTestService.PingAndTestAsync(item, uri, rangeTo, timeout, userAgent, token);
-
-            _ = UploadPreferredAkamaiIpsIfInChinaAsync();
         }
         else
         {

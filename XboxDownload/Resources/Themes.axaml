@@ -10,6 +10,10 @@
             <SolidColorBrush x:Key="Green" Color="Green" />
             <SolidColorBrush x:Key="Red" Color="Red" />
             <SolidColorBrush x:Key="BorderColor" Color="Black" />
+            <SolidColorBrush x:Key="DestructiveButtonBackground" Color="#D32F2F" />
+            <SolidColorBrush x:Key="DestructiveButtonForeground" Color="White" />
+            <SolidColorBrush x:Key="DestructiveButtonBackgroundPointerOver" Color="#B71C1C" />
+            <SolidColorBrush x:Key="DestructiveButtonBackgroundDisabled" Color="#BDBDBD" />
         </ResourceDictionary>
 
         <!-- Dark theme -->
@@ -19,6 +23,10 @@
             <SolidColorBrush x:Key="Green" Color="MediumSeaGreen" />
             <SolidColorBrush x:Key="Red" Color="#C2185B" />
             <SolidColorBrush x:Key="BorderColor" Color="LightGray" />
+            <SolidColorBrush x:Key="DestructiveButtonBackground" Color="#C2185B" />
+            <SolidColorBrush x:Key="DestructiveButtonForeground" Color="White" />
+            <SolidColorBrush x:Key="DestructiveButtonBackgroundPointerOver" Color="#9A1249" />
+            <SolidColorBrush x:Key="DestructiveButtonBackgroundDisabled" Color="#555555" />
         </ResourceDictionary>
 
     </ResourceDictionary.ThemeDictionaries>

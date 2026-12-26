@@ -1,4 +1,4 @@
-﻿<ResourceDictionary xmlns="https://github.com/avaloniaui"
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
     <x:String x:Key="App.Title">XboxFastz</x:String>
@@ -202,7 +202,7 @@
     <x:String x:Key="Service.LocalProxy.BuiltinValidationPolicy">內建校驗策略</x:String>
     <x:String x:Key="Service.LocalProxy.CustomValidationPolicy">自訂校驗策略</x:String>
     <x:String x:Key="Service.LocalProxy.CustomValidationPolicyWatermark"># 為每個網域單獨設定憑證校驗策略&#x0a;# 其值可以是一個包含多個預期網域的清單&#x0a;"example.com" = ["a.example.com", "b.ex;為空數組表示不對該網域進行校驗&#x0a;"example.com" = []</x:String>
-    
+
     <x:String x:Key="Service.SecureDns.Delete">刪除</x:String>
     <x:String x:Key="Service.SecureDns.Enable">啟用</x:String>
     <x:String x:Key="Service.SecureDns.Domain">域名 (右鍵刪除)</x:String>
@@ -441,7 +441,7 @@
     <x:String x:Key="Storage.FormatHardDrive.DriveOperationError">硬碟操作錯誤：&#x0a;{0}</x:String>
     <x:String x:Key="Storage.FormatHardDrive.FormatFailedMessage">硬碟格式化失敗，錯誤訊息：&#x0a;{0}</x:String>
     <x:String x:Key="Storage.FormatHardDrive.FormatSuccessMessage">硬碟格式化已成功完成。</x:String>
-    
+
     <x:String x:Key="Store.MicrosoftStore">微軟商店</x:String>
     <x:String x:Key="Store.UrlProductId">連結/ProductID</x:String>
     <x:String x:Key="Store.Submit">提交</x:String>
@@ -599,4 +599,114 @@
     <x:String x:Key="Tools.Install.InstallationFailedMessage1">沒有檢測到遊戲服務(Gaming Services)，請先啟動遊戲服務再執行此操作。</x:String>
     <x:String x:Key="Tools.Install.InstallationFailedMessage2">安裝失敗，錯誤資訊：&#x0a;{0}</x:String>
     <x:String x:Key="Tools.Install.InstallationComplete">部署腳本執行完畢，遊戲正常啟動後可以手動刪除安裝包；如果沒有其他需要可以直接關閉此視窗。</x:String>
+
+    <!-- 可用性優化：可見操作標籤 -->
+    <x:String x:Key="Service.Actions.StartListening">開始監聽</x:String>
+    <x:String x:Key="Service.Actions.StopListening">停止監聽</x:String>
+    <x:String x:Key="Service.Actions.FindFastestEndpoint">查找最快節點</x:String>
+    <x:String x:Key="Service.Actions.RepairLocalDns">修復本機 DNS</x:String>
+    <x:String x:Key="Service.Actions.SelectListeningIp">監聽 IP</x:String>
+    <x:String x:Key="Service.Actions.SelectAdapter">網路介面卡</x:String>
+    <x:String x:Key="Service.Actions.SelectUploadDir">選擇上傳目錄</x:String>
+    <x:String x:Key="Service.Actions.StatusListening">監聽中</x:String>
+    <x:String x:Key="Service.Actions.StatusStopped">已停止</x:String>
+
+    <x:String x:Key="SpeedTest.Actions.DiscoverCandidates">發現 / 重新整理候選 IP</x:String>
+    <x:String x:Key="SpeedTest.Actions.SelectAll">全選</x:String>
+    <x:String x:Key="SpeedTest.Actions.SelectNone">取消選擇</x:String>
+    <x:String x:Key="SpeedTest.Actions.ClearFilters">清除篩選</x:String>
+    <x:String x:Key="SpeedTest.Actions.TestCategory">測試類別</x:String>
+    <x:String x:Key="SpeedTest.Actions.TestFile">測試檔案</x:String>
+    <x:String x:Key="SpeedTest.Actions.Timeout">逾時</x:String>
+    <x:String x:Key="SpeedTest.Actions.CustomTargetUrl">自訂目標連結</x:String>
+    <x:String x:Key="SpeedTest.Actions.Actions">操作</x:String>
+    <x:String x:Key="SpeedTest.Actions.ApplyIp">套用 IP</x:String>
+    <x:String x:Key="SpeedTest.Actions.CopyIp">複製 IP</x:String>
+    <x:String x:Key="SpeedTest.Actions.ApplyXboxGlobal">套用為 Xbox Global 下載 IP</x:String>
+    <x:String x:Key="SpeedTest.Actions.ApplyXboxCn1">套用為 Xbox cn1 下載 IP</x:String>
+    <x:String x:Key="SpeedTest.Actions.ApplyXboxCn2">套用為 Xbox cn2 下載 IP</x:String>
+    <x:String x:Key="SpeedTest.Actions.ApplyXboxApp">套用為 Xbox 應用下載 IP</x:String>
+    <x:String x:Key="SpeedTest.Actions.ApplyPlayStation">套用為 PlayStation 下載 IP</x:String>
+    <x:String x:Key="SpeedTest.Actions.ApplyNintendo">套用為 Nintendo 下載 IP</x:String>
+    <x:String x:Key="SpeedTest.Actions.ApplyEA">套用為 EA 下載 IP</x:String>
+    <x:String x:Key="SpeedTest.Actions.ApplyBattle">套用為戰網下載 IP</x:String>
+    <x:String x:Key="SpeedTest.Actions.ApplyAkamaiCdn">套用為 Akamai CDN IP</x:String>
+    <x:String x:Key="SpeedTest.Actions.WriteHosts">寫入 Hosts</x:String>
+    <x:String x:Key="SpeedTest.Actions.ClearGeneratedHosts">清除產生的 Hosts</x:String>
+    <x:String x:Key="SpeedTest.Actions.ExportHosts">匯出 Hosts</x:String>
+    <x:String x:Key="SpeedTest.Actions.ExportDnsmasq">匯出 dnsmasq</x:String>
+    <x:String x:Key="SpeedTest.Actions.UploadPreferredAkamai">上傳優選 Akamai IP</x:String>
+    <x:String x:Key="SpeedTest.Actions.SelectedIp">已選 IP</x:String>
+    <x:String x:Key="SpeedTest.Actions.NoSelection">未選擇 IP</x:String>
+    <x:String x:Key="SpeedTest.Actions.AdvancedActions">進階操作</x:String>
+    <x:String x:Key="SpeedTest.Actions.ApplyIpTip">請先在表格中選擇一個 IP，再選擇操作。</x:String>
+
+    <x:String x:Key="SpeedTest.Diagnostics.Endpoint">端點</x:String>
+    <x:String x:Key="SpeedTest.Diagnostics.Host">主機</x:String>
+    <x:String x:Key="SpeedTest.Diagnostics.DnsStatus">DNS 狀態</x:String>
+    <x:String x:Key="SpeedTest.Diagnostics.SelectedIp">已選 IP</x:String>
+    <x:String x:Key="SpeedTest.Diagnostics.Attempts">嘗試次數</x:String>
+    <x:String x:Key="SpeedTest.Diagnostics.SuccessfulAttempts">成功次數</x:String>
+    <x:String x:Key="SpeedTest.Diagnostics.PacketLoss">丟包率</x:String>
+    <x:String x:Key="SpeedTest.Diagnostics.AverageLatency">平均延遲</x:String>
+    <x:String x:Key="SpeedTest.Diagnostics.Duration">用時</x:String>
+    <x:String x:Key="SpeedTest.Diagnostics.FailureReason">失敗原因</x:String>
+    <x:String x:Key="SpeedTest.Diagnostics.CurrentEndpoint">目前端點 / IP</x:String>
+
+    <x:String x:Key="Host.Actions.LoadHosts">載入域名</x:String>
+    <x:String x:Key="Host.Actions.AddHost">新增域名</x:String>
+    <x:String x:Key="Host.Actions.EditHost">編輯域名</x:String>
+    <x:String x:Key="Host.Actions.DeleteHost">刪除域名</x:String>
+    <x:String x:Key="Host.Actions.ClearAll">清除全部</x:String>
+    <x:String x:Key="Host.Actions.SaveHosts">保存域名</x:String>
+    <x:String x:Key="Host.Actions.ImportHosts">匯入域名</x:String>
+    <x:String x:Key="Host.Actions.ResolveDomain">解析域名</x:String>
+    <x:String x:Key="Host.Actions.EditHostTip">在表格中直接編輯選中的域名項目。</x:String>
+
+    <x:String x:Key="Cdn.Actions.LoadCdnHosts">載入 CDN 域名</x:String>
+    <x:String x:Key="Cdn.Actions.SaveCdnHosts">保存 CDN 域名</x:String>
+    <x:String x:Key="Cdn.Actions.AddCustomDomain">新增自訂域名</x:String>
+    <x:String x:Key="Cdn.Actions.DeleteCustomDomain">刪除自訂域名</x:String>
+    <x:String x:Key="Cdn.Actions.ApplyCdnIp">套用 CDN IP</x:String>
+    <x:String x:Key="Cdn.Actions.ValidateIp">驗證 IP</x:String>
+    <x:String x:Key="Cdn.Actions.AddCustomDomainTip">在下方自訂域名框中新增 Akamai CDN 域名。</x:String>
+    <x:String x:Key="Cdn.Actions.DeleteCustomDomainTip">清空下方自訂域名框可刪除所有自訂域名。</x:String>
+    <x:String x:Key="Cdn.Actions.ApplyCdnIpTip">保存目前 CDN IP 以套用到所有列出的域名。</x:String>
+    <x:String x:Key="Cdn.Actions.ValidateIpTip">保存前檢查目前 CDN IP 是否有效。</x:String>
+
+    <x:String x:Key="Storage.Actions.ScanDrives">掃描硬碟</x:String>
+    <x:String x:Key="Storage.Actions.OpenPackage">開啟遊戲包</x:String>
+    <x:String x:Key="Storage.Actions.ProcessDownloadUrl">分析下載連結</x:String>
+    <x:String x:Key="Storage.Actions.CopyContentId">複製 Content ID</x:String>
+    <x:String x:Key="Storage.Actions.RenamePackage">重新命名檔案</x:String>
+    <x:String x:Key="Storage.Actions.QueryContentId">查詢 Content ID</x:String>
+    <x:String x:Key="Storage.Actions.OpenRepairGuide">開啟修復教學</x:String>
+    <x:String x:Key="Storage.Actions.SwitchToXboxMode">切換到 Xbox 模式</x:String>
+    <x:String x:Key="Storage.Actions.SwitchToPcMode">切換到 PC 模式</x:String>
+    <x:String x:Key="Storage.Actions.DestructiveWarning">危險操作 — 可能遺失資料，請仔細確認。</x:String>
+
+    <x:String x:Key="Store.Actions.Search">搜尋</x:String>
+    <x:String x:Key="Store.Actions.Refresh">重新整理</x:String>
+    <x:String x:Key="Store.Actions.SelectMarket">選擇商店 / 地區</x:String>
+    <x:String x:Key="Store.Actions.SelectCurrency">選擇幣種</x:String>
+    <x:String x:Key="Store.Actions.QueryProduct">查詢產品</x:String>
+    <x:String x:Key="Store.Actions.RefreshGamePass">重新整理 Game Pass</x:String>
+    <x:String x:Key="Store.Actions.SelectProduct">選擇產品</x:String>
+    <x:String x:Key="Store.Actions.ViewPackageDetails">查看包詳情</x:String>
+    <x:String x:Key="Store.Actions.PriceComparison">比價</x:String>
+    <x:String x:Key="Store.Actions.CopyDownloadLink">複製下載連結</x:String>
+    <x:String x:Key="Store.Actions.ShowAllFiles">顯示所有下載檔案</x:String>
+    <x:String x:Key="Store.Actions.RefreshGamePassTip">從伺服器重新載入 Game Pass 列表。</x:String>
+
+    <x:String x:Key="Tools.Actions.RefreshDrives">重新整理硬碟</x:String>
+    <x:String x:Key="Tools.Actions.SelectInstallDrive">選擇安裝位置</x:String>
+    <x:String x:Key="Tools.Actions.InstallAppx">安裝 AppX</x:String>
+    <x:String x:Key="Tools.Actions.RefreshUsbDrives">重新整理 U 盤</x:String>
+    <x:String x:Key="Tools.Actions.CheckUsbDrive">檢查 U 盤</x:String>
+    <x:String x:Key="Tools.Actions.ConsoleRegionGoAbroad">出國</x:String>
+    <x:String x:Key="Tools.Actions.ConsoleRegionReturnHome">回國</x:String>
+    <x:String x:Key="Tools.Actions.ConsoleModel">機器型號</x:String>
+    <x:String x:Key="Tools.Actions.UsbLocation">U盤位置</x:String>
+    <x:String x:Key="Tools.Actions.ConsoleRegionTitle">國行 Xbox 製作出國/回國 U 盤 (僅支援國行 Xbox 主機)</x:String>
+    <x:String x:Key="Tools.Actions.ConsoleRegionGuide">使用說明：&#x0a;1. Xbox 作業系統更新到最新版本&#x0a;2. 把製作好的出國/回國 U 盤插入 Xbox 後保持連線重啟主機&#x0a;3. 在主機 設定-系統-語言和區域 中選擇對應的國家或者地區後再次重啟主機&#x0a;提示: 有隱藏啟動分割區的 U 盤可能不被 Xbox 識別，分割區表類型必需是 MBR 不能是 GPT，&#x0a;U 盤卷標不能有中文。系統升級、斷電等問題自動恢復成國行的，需要重置主機。</x:String>
 </ResourceDictionary>

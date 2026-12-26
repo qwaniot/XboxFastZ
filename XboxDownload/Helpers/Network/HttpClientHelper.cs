@@ -208,7 +208,6 @@ public class HttpClientHelper
             }
             catch
             {
-                tcp.Dispose();
                 await ssl.DisposeAsync();
                 throw;
             }

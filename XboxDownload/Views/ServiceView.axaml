@@ -71,7 +71,7 @@
                                            ToolTip.Tip="{Binding XboxAppDlIpTip}"/>
                                 <TextBox Name="XboxAppIpTextBox" Text="{Binding XboxAppIp}"/>
                             </StackPanel>
-                           
+
                         </StackPanel>
 
                         <StackPanel Grid.Row="0" Grid.Column="2" Spacing="4" Margin="5,0">
@@ -117,6 +117,7 @@
                                 <Button Grid.Column="2"
                                         MinWidth="60"
                                         Content="{DynamicResource Service.Settings.Browse}"
+                                        ToolTip.Tip="{DynamicResource Service.Actions.SelectUploadDir}"
                                         VerticalAlignment="Center"
                                         VerticalContentAlignment="Center"
                                         HorizontalContentAlignment="Center"
@@ -146,7 +147,7 @@
                     </StackPanel.Styles>
 
                     <StackPanel Orientation="Horizontal" Spacing="5" Margin="0,0,0,2">
-                        <TextBlock VerticalAlignment="Center" Text="{DynamicResource Service.Service.ListeningIp}"/>
+                        <TextBlock VerticalAlignment="Center" Text="{DynamicResource Service.Actions.SelectListeningIp}"/>
                         <ComboBox ItemsSource="{Binding ListeningIpOptions}"
                                   SelectedItem="{Binding SelectedListeningIp}">
                             <ComboBox.ItemTemplate>
@@ -166,6 +167,7 @@
                                   ToolTip.Tip="{DynamicResource Service.Service.SetLocalDnsTip}"
                                   IsChecked="{Binding IsSetLocalDnsEnabled}"/>
                         <Button Classes="LinkLabel" IsEnabled="{Binding !IsListening}"
+                                ToolTip.Tip="{DynamicResource Service.Actions.RepairLocalDns}"
                                 Command="{Binding RepairLocalDnsCommand}">
                             <TextBlock Text="{DynamicResource Service.Service.SetLocalDnsRepair}"
                                        Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"/>
@@ -194,11 +196,20 @@
                                        Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"/>
                         </Button>
                     </StackPanel>
-                    <CheckBox Content="{DynamicResource Service.Service.FastestAkamaiIp}"
-                              ToolTip.Tip="{DynamicResource Service.Service.FastestAkamaiIpTip}"
-                              IsEnabled="{Binding IsDnsReady}"
-                              IsChecked="{Binding IsFastestAkamaiIp}"
-                              Command="{Binding FastestAkamaiIpCommand}"/>
+                    <StackPanel Orientation="Horizontal" Spacing="5">
+                        <CheckBox Content="{DynamicResource Service.Service.FastestAkamaiIp}"
+                                  ToolTip.Tip="{DynamicResource Service.Service.FastestAkamaiIpTip}"
+                                  IsEnabled="{Binding IsDnsReady}"
+                                  IsChecked="{Binding IsFastestAkamaiIp}"
+                                  Command="{Binding FastestAkamaiIpCommand}"/>
+                        <Button Classes="LinkLabel"
+                                ToolTip.Tip="{DynamicResource Service.Service.FastestAkamaiIpTip}"
+                                IsEnabled="{Binding IsDnsReady}"
+                                Command="{Binding FastestAkamaiIpCommand}">
+                            <TextBlock Text="{DynamicResource Service.Actions.FindFastestEndpoint}"
+                                       Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"/>
+                        </Button>
+                    </StackPanel>
 
                     <Button Content="{Binding ListeningStatusText}" Margin="0,20, 0, 0"
                             MinWidth="140" MinHeight="60" CornerRadius="8"
@@ -206,7 +217,8 @@
                             VerticalContentAlignment="Center"
                             HorizontalContentAlignment="Center"
                             FontWeight="Bold"
-                            Command="{Binding ToggleListeningCommand}"/>
+                            Command="{Binding ToggleListeningCommand}"
+                            ToolTip.Tip="{Binding ListeningStatusText}"/>
 
                 </StackPanel>
             </HeaderedContentControl>
@@ -272,7 +284,7 @@
         <Border Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" Padding="0,2">
             <DockPanel LastChildFill="True" VerticalAlignment="Center">
                 <StackPanel Orientation="Horizontal" DockPanel.Dock="Left" Spacing="10">
-                    <TextBlock VerticalAlignment="Center" Text="{DynamicResource Service.Bottom.LocalIp}"/>
+                    <TextBlock VerticalAlignment="Center" Text="{DynamicResource Service.Actions.SelectAdapter}"/>
                     <ComboBox ItemsSource="{Binding AdapterList}" SelectedItem="{Binding SelectedAdapter}"
                               IsEnabled="{Binding !IsListening}">
                         <ComboBox.ItemTemplate>
