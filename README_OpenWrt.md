@@ -1,5 +1,5 @@
 # OpenWrt 安装 Lighttpd、Nginx、Caddy，使用URL重写跳转国内CDN服务器加速下载
-提速原理请参考 PC [XboxFastz](https://github.com/DreamOpenS/XboxFastZ "XboxFastz")。XboxFastz 是基于 [skydevil88/XboxDownload](https://github.com/skydevil88/XboxDownload) 的独立分支，同时支持 PC 微软商店加速。
+提速原理请参考 PC [XboxFastz](https://github.com/qwaniot/XboxFastZ "XboxFastz")。XboxFastz 是基于 [skydevil88/XboxDownload](https://github.com/skydevil88/XboxDownload) 的独立分支，同时支持 PC 微软商店加速。
 支持Docker路由器(小米、TP-LINK等部分型号)、NAS也可以通过Docker使用macvlan创建独立ip安装Nginx实现跳转国内下载。
 
 Xbox使用此方法需要关闭路由器IPv6功能，如果有其它设备需要用到IPv6，可以在 网络->防火墙->自定义规则 中添加以下规则屏蔽掉Xbox的IPv6。（AA:BB:CC:DD:EE:FF 替换成 Xbox Mac 地址）

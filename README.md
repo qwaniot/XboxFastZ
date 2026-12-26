@@ -22,7 +22,7 @@ XboxFastz provides local DNS and HTTP(S) listening services, download-link inspe
 
 ## Supported platforms
 
-Self-contained packages are published for Windows x64/ARM64, macOS x64/Apple Silicon, and Linux x64/ARM64. Download the appropriate archive from [XboxFastz Releases](https://github.com/DreamOpenS/XboxFastZ/releases). No separate .NET runtime is required for release packages.
+Self-contained packages are published for Windows x64/ARM64, macOS x64/Apple Silicon, and Linux x64/ARM64. Download the appropriate archive from [XboxFastz Releases](https://github.com/qwaniot/XboxFastZ/releases). No separate .NET runtime is required for release packages.
 
 For macOS and Linux first-run steps, see [Scripts/README.md](XboxDownload/Scripts/README.md).
 

@@ -28,7 +28,7 @@ All notable changes to XboxFastz are documented here.
 
 ### Fixed
 
-- Verified the in-app update checker points to the XboxFastZ releases (`https://github.com/DreamOpenS/XboxFastZ`) instead of the original XboxDownload repository.
+- Verified the in-app update checker points to the XboxFastZ releases (`https://github.com/qwaniot/XboxFastZ`) instead of the original XboxDownload repository.
 - Version/release checking now resolves the latest tag from XboxFastZ releases.
 - The Help → Download menu and the About dialog project link continue to point to XboxFastZ.
 

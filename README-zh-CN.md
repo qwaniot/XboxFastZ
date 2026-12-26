@@ -18,7 +18,7 @@ Target Framework: .NET 10.0, Avalonia 12
 
 ## 安装与运行
 
-从 [XboxFastz Releases](https://github.com/DreamOpenS/XboxFastZ/releases) 下载对应平台的自包含压缩包，无需另外安装 .NET 运行时。
+从 [XboxFastz Releases](https://github.com/qwaniot/XboxFastZ/releases) 下载对应平台的自包含压缩包，无需另外安装 .NET 运行时。
 
 Windows 用户解压后直接运行程序。macOS 和 Linux 用户可参考 [Scripts/README.md](XboxDownload/Scripts/README.md)，部分监听端口、修改 DNS 或 Hosts 的功能需要 root/管理员权限。
 

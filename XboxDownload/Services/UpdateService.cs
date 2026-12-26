@@ -30,7 +30,7 @@ namespace XboxDownload.Services;
 public static partial class UpdateService
 {
     public const string Website = "https://xbox.skydevil.xyz";
-    public const string Project = "https://github.com/DreamOpenS/XboxFastZ";
+    public const string Project = "https://github.com/qwaniot/XboxFastZ";
     public static readonly string[] Proxies1 = ["https://gh-proxy.com/", "https://ghproxy.net/"];
     private static readonly string[] Proxies2 = [""];
     private const long MaxUpdatePackageBytes = 512L * 1024L * 1024L;
